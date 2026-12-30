@@ -1,0 +1,9 @@
+{
+  "install": "command -v python3 >/dev/null && command -v node >/dev/null && find . -name '*.js' -not -path './.git/*' -print0 | xargs -0 -r -n1 node --check && python3 -c \"import json, pathlib; [json.loads(p.read_text(encoding='utf-8')) for p in pathlib.Path('.').rglob('*.json') if '.git' not in p.parts]\"",
+  "terminals": [
+    {
+      "name": "Static Preview",
+      "command": "python3 -m http.server 8000"
+    }
+  ]
+}
